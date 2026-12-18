@@ -1,0 +1,659 @@
+:root {
+      color-scheme: dark;
+      --ink: #11100f;
+      --surface: #191715;
+      --surface-light: #211e1a;
+      --cream: #f5eee3;
+      --muted: #b6aa99;
+      --gold: #d7a45a;
+      --gold-light: #efc783;
+      --line: rgba(245, 238, 227, .14);
+      --display-font: "Trebuchet MS", Arial, sans-serif;
+      --sans: "Trebuchet MS", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--ink);
+      color: var(--cream);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    .wrap { width: min(1160px, calc(100% - 64px)); margin-inline: auto; }
+
+    .topline {
+      background: #211b15;
+      color: #d9c8b0;
+      font-size: 11px;
+      letter-spacing: .13em;
+      text-align: center;
+      padding: 10px 20px;
+      text-transform: uppercase;
+    }
+    .site-header {
+      position: absolute;
+      z-index: 5;
+      inset: 36px 0 auto;
+      border-bottom: 1px solid rgba(255,255,255,.12);
+    }
+    .nav {
+      min-height: 84px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 12px; flex-shrink: 0; }
+    .brand img {
+      width: 43px;
+      height: 43px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid rgba(255,255,255,.22);
+    }
+    .brand-name { font: 600 18px var(--display-font); letter-spacing: .025em; }
+    .brand-name span { color: var(--gold-light); }
+    .nav-links { display: flex; align-items: center; gap: clamp(20px, 3vw, 42px); }
+    .nav-links a {
+      color: #eee5da;
+      font-size: 12px;
+      letter-spacing: .04em;
+      transition: color .2s ease;
+    }
+    .nav-links a:hover, .nav-links a:focus-visible { color: var(--gold-light); }
+    .nav-cta, .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0 23px;
+      border: 1px solid var(--gold);
+      border-radius: 3px;
+      background: var(--gold);
+      color: #1b140c;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      transition: background .2s ease, color .2s ease, transform .2s ease;
+    }
+    .nav-cta:hover, .button:hover { background: var(--gold-light); transform: translateY(-2px); }
+    .menu-toggle {
+      display: none;
+      border: 1px solid var(--line);
+      background: rgba(17,16,15,.55);
+      color: var(--cream);
+      width: 44px;
+      height: 44px;
+      font-size: 21px;
+      cursor: pointer;
+    }
+
+    .hero {
+      min-height: 690px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(90deg, rgba(14,13,12,.96) 0%, rgba(14,13,12,.86) 34%, rgba(14,13,12,.29) 68%, rgba(14,13,12,.16) 100%),
+        linear-gradient(0deg, rgba(14,13,12,.78), transparent 34%),
+        url("images/foods%20and%20drings%20images/Best%20chiken%20and%20chips%20in%20lira.jpg") center 48% / cover no-repeat;
+    }
+    .hero::after {
+      position: absolute;
+      content: "";
+      inset: auto 0 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      opacity: .6;
+    }
+    .hero-content { position: relative; z-index: 1; padding-top: 85px; max-width: 580px; }
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--gold-light);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 32px; height: 1px; background: var(--gold); }
+    h1, h2, h3, p { margin-top: 0; }
+    .hero h1 {
+      max-width: 570px;
+      margin: 24px 0 20px;
+      font: 400 clamp(52px, 7vw, 84px)/.99 var(--display-font);
+      letter-spacing: -.045em;
+    }
+    .hero h1 em { color: var(--gold-light); font-weight: 400; }
+    .hero-copy { max-width: 425px; color: #ddd2c3; font-size: 14px; line-height: 1.8; }
+    .hero-actions { display: flex; align-items: center; gap: 27px; margin-top: 31px; }
+    .text-link {
+      color: var(--cream);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      border-bottom: 1px solid rgba(245,238,227,.45);
+      padding-bottom: 5px;
+    }
+    .hero-note {
+      position: absolute;
+      z-index: 1;
+      right: max(32px, calc((100vw - 1160px) / 2));
+      bottom: 34px;
+      color: #f7ead8;
+      font: italic 17px var(--display-font);
+    }
+    .hero-note span { color: var(--gold-light); }
+
+    .intro { background: var(--surface); padding: 92px 0; }
+    .intro-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.03fr); gap: 9%; align-items: center; }
+    .intro-grid > *, .visit-grid > * { min-width: 0; }
+    .section-label {
+      color: var(--gold);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+    }
+    h2 {
+      margin: 17px 0 19px;
+      font: 400 clamp(38px, 4vw, 54px)/1.08 var(--display-font);
+      letter-spacing: -.03em;
+    }
+    .intro-copy p, .section-heading p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.9;
+    }
+    .outline-link {
+      display: inline-flex;
+      margin-top: 12px;
+      padding: 13px 20px;
+      border: 1px solid rgba(215,164,90,.65);
+      color: var(--gold-light);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      transition: background .2s ease, color .2s ease;
+    }
+    .outline-link:hover { background: var(--gold); color: var(--ink); }
+    .intro-photo {
+      position: relative;
+      padding: 0 0 18px 18px;
+    }
+    .intro-photo::before {
+      content: "";
+      position: absolute;
+      inset: 18px 18px 0 0;
+      border: 1px solid rgba(215,164,90,.64);
+    }
+    .intro-photo img {
+      position: relative;
+      width: 100%;
+      height: 350px;
+      object-fit: cover;
+      object-position: center;
+    }
+    .photo-caption {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      padding: 14px 18px;
+      background: var(--gold);
+      color: #1a140d;
+      font: italic 15px var(--display-font);
+    }
+
+    .menu-section {
+      padding: 94px 0 100px;
+      background-color: #10100f;
+      background-image:
+        linear-gradient(180deg, rgba(16,16,15,.9), rgba(16,16,15,.78) 48%, rgba(16,16,15,.94)),
+        url("images/foods%20and%20drings%20images/a%20plate%20of%20food%20in%20lira.webp");
+      background-position: center, center 48%;
+      background-size: cover;
+      background-repeat: no-repeat;
+    }
+    .section-heading { max-width: 560px; margin: 0 auto 43px; text-align: center; }
+    .section-heading .eyebrow { justify-content: center; }
+    .section-heading h2 { margin-bottom: 13px; }
+    .section-heading p { max-width: 490px; margin: auto; }
+    .menu-table-wrap {
+      overflow-x: auto;
+      overscroll-behavior-inline: contain;
+      border: 1px solid rgba(215,164,90,.35);
+      background: var(--surface);
+      scrollbar-color: var(--gold) var(--surface-light);
+    }
+    .menu-table { width: 100%; min-width: 680px; border-collapse: collapse; text-align: left; }
+    .menu-table th, .menu-table td { padding: 15px 20px; border-bottom: 1px solid var(--line); }
+    .menu-table thead th {
+      background: var(--surface-light);
+      color: var(--gold-light);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .menu-table .dish-image { width: 150px; }
+    .menu-table .dish-image img {
+      width: 128px;
+      height: 96px;
+      border: 1px solid rgba(215,164,90,.35);
+      border-radius: 3px;
+      object-fit: cover;
+    }
+    .menu-table tbody th { color: var(--cream); font: 400 19px var(--display-font); }
+    .menu-table tbody td { color: var(--muted); font-size: 12px; line-height: 1.6; }
+    .menu-table tbody tr:last-child th, .menu-table tbody tr:last-child td { border-bottom: 0; }
+    .menu-table .price { color: var(--gold-light); font-weight: 700; white-space: nowrap; }
+    .menu-footer { margin-top: 35px; text-align: center; }
+
+    .promo-float {
+      position: fixed;
+      z-index: 8;
+      right: 24px;
+      bottom: 24px;
+      display: grid;
+      grid-template-columns: 90px 1fr;
+      align-items: center;
+      gap: 15px;
+      width: min(350px, calc(100vw - 32px));
+      padding: 12px 35px 12px 12px;
+      border: 1px solid rgba(239,199,131,.68);
+      border-radius: 5px;
+      background: rgba(25,23,21,.97);
+      box-shadow: 0 12px 36px rgba(0,0,0,.48);
+      animation: promo-attention 5s ease-in-out infinite;
+      overflow: hidden;
+      transition: width .55s cubic-bezier(.2,.75,.2,1),
+                  padding .55s cubic-bezier(.2,.75,.2,1),
+                  gap .55s cubic-bezier(.2,.75,.2,1);
+    }
+    @keyframes promo-attention {
+      0%, 100% { transform: translateY(0) scale(1); }
+      2%, 6% { transform: translateY(-3px) scale(1.02); box-shadow: 0 14px 32px rgba(215,164,90,.32); }
+      4%, 8% { transform: translateY(0) scale(1); }
+    }
+    .promo-float img {
+      width: 90px;
+      height: 90px;
+      border-radius: 3px;
+      object-fit: cover;
+    }
+    .promo-copy {
+      min-width: 0;
+      opacity: 1;
+      transform: translateX(0);
+      transition: opacity .25s ease, transform .35s ease, width .55s ease;
+      white-space: nowrap;
+    }
+    .promo-float.collapsed {
+      width: 116px;
+      grid-template-columns: 90px;
+      gap: 0;
+      padding: 12px;
+    }
+    .promo-float.collapsed .promo-copy {
+      width: 0;
+      opacity: 0;
+      transform: translateX(20px);
+      pointer-events: none;
+    }
+    .promo-float.collapsed .promo-close { opacity: 0; pointer-events: none; }
+    .promo-copy strong {
+      display: block;
+      margin: 4px 0 7px;
+      color: var(--cream);
+      font: 400 19px/1.12 var(--display-font);
+    }
+    .promo-copy span {
+      display: block;
+      color: var(--gold-light);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      line-height: 1.5;
+      text-transform: uppercase;
+    }
+    .promo-close {
+      position: absolute;
+      top: 7px;
+      right: 8px;
+      width: 25px;
+      height: 25px;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 19px;
+      line-height: 1;
+      cursor: pointer;
+      transition: opacity .2s ease;
+    }
+    .promo-close:hover, .promo-close:focus-visible { color: var(--cream); }
+
+    .booking-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 56px;
+      padding: 0 30px;
+      border: 1px solid #eb6923;
+      border-radius: 4px;
+      background: #088cc9;
+      color: #fff4e8;
+      font: 600 17px var(--display-font);
+      letter-spacing: .04em;
+      transition: background .2s ease, box-shadow .2s ease, transform .2s ease;
+    }
+    .booking-button:hover, .booking-button:focus-visible {
+      background: #b5533b;
+      box-shadow: 0 8px 22px rgba(0,0,0,.32);
+      transform: translateY(-3px);
+    }
+    .booking-button:focus-visible {
+      outline: 2px solid var(--gold-light);
+      outline-offset: 3px;
+    }
+    .booking-dialog {
+      width: min(560px, calc(100% - 32px));
+      max-height: min(90vh, 760px);
+      max-height: min(90dvh, 760px);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 0;
+      border: 1px solid rgba(215,164,90,.58);
+      background: var(--surface);
+      color: var(--cream);
+      box-shadow: 0 24px 80px rgba(0,0,0,.7);
+    }
+    .booking-dialog::backdrop { background: rgba(0,0,0,.76); backdrop-filter: blur(3px); }
+    .booking-form { padding: clamp(22px, 5vw, 36px); }
+    .booking-form-header { display: flex; justify-content: space-between; gap: 20px; }
+    .booking-form-header h2 { margin: 8px 0 9px; font-size: 34px; }
+    .booking-form-header p { color: var(--muted); font-size: 12px; line-height: 1.65; }
+    .booking-close {
+      flex: 0 0 44px;
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--cream);
+      font-size: 23px;
+      cursor: pointer;
+    }
+    .booking-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 21px; }
+    .booking-field { display: grid; gap: 7px; }
+    .booking-field.full { grid-column: 1 / -1; }
+    .booking-field label { color: #e7d8c6; font-size: 11px; font-weight: 600; }
+    .booking-field input:not([type="checkbox"]), .booking-field select, .booking-field textarea {
+      width: 100%;
+      min-height: 43px;
+      padding: 10px 12px;
+      border: 1px solid rgba(245,238,227,.2);
+      border-radius: 2px;
+      background: #11100f;
+      color: var(--cream);
+      font: 12px var(--sans);
+    }
+    .booking-order { min-width: 0; padding: 0; border: 0; }
+    .booking-order legend { margin-bottom: 8px; color: #e7d8c6; font-size: 11px; font-weight: 600; }
+    .booking-order-list { border-top: 1px solid var(--line); }
+    .booking-order-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 76px;
+      align-items: center;
+      gap: 14px;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .booking-order-select { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; }
+    .booking-order-select input {
+      flex: 0 0 16px;
+      width: 16px;
+      height: 16px;
+      margin: 1px 0 0;
+      accent-color: var(--gold);
+    }
+    .booking-order-item { display: grid; gap: 4px; }
+    .booking-order-item strong { color: var(--cream); font: 400 16px var(--display-font); }
+    .booking-order-item small { color: var(--muted); font-size: 10px; }
+    .booking-order-row input {
+      width: 76px;
+      min-height: 38px;
+      padding: 7px;
+      text-align: center;
+    }
+    .booking-order-row > input:disabled { opacity: .45; cursor: not-allowed; }
+    .booking-bill {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 15px 16px;
+      border: 1px solid rgba(215,164,90,.5);
+      background: rgba(215,164,90,.08);
+    }
+    .booking-bill span { color: var(--muted); font-size: 12px; }
+    .booking-bill strong { color: var(--gold-light); font: 400 22px var(--display-font); }
+    .booking-field textarea { min-height: 76px; resize: vertical; }
+    .booking-field input:focus, .booking-field select:focus, .booking-field textarea:focus {
+      outline: 2px solid var(--gold);
+      outline-offset: 1px;
+    }
+    .booking-note { margin: 17px 0; color: var(--muted); font-size: 11px; line-height: 1.6; }
+    .booking-submit { width: 100%; cursor: pointer; }
+
+    .experience { padding: 76px 0; background: #211b15; }
+    .experience-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 35px;
+    }
+    .experience h2 { max-width: 520px; margin: 12px 0 0; font-size: clamp(32px, 4vw, 45px); }
+    .experience-aside { max-width: 390px; color: #c9bbaa; font: italic 18px/1.65 var(--display-font); }
+    .experience-aside span { color: var(--gold-light); }
+
+    .visit { padding: 90px 0; background: var(--surface); }
+    .visit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+    .visit h2 { max-width: 430px; }
+    .visit-copy { max-width: 430px; color: var(--muted); font-size: 13px; line-height: 1.85; }
+    .visit-card {
+      padding: 33px;
+      border: 1px solid rgba(215,164,90,.42);
+      background: linear-gradient(135deg, rgba(215,164,90,.08), transparent 70%);
+    }
+    .visit-card h3 { margin-bottom: 9px; font: 400 25px var(--display-font); }
+    .visit-card p { color: var(--muted); font-size: 12px; line-height: 1.8; }
+    .visit-card .outline-link { margin-top: 3px; }
+    .visit-map { margin-top: 56px; }
+    .visit-map-heading { margin-bottom: 30px; }
+    .visit-map iframe {
+      display: block;
+      width: 100%;
+      height: 520px;
+      border: 1px solid rgba(215,164,90,.42);
+      border-radius: 24px;
+      overflow: hidden;
+    }
+    .map-help { margin: 13px 0 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
+    .visit-map > .outline-link { margin-top: 14px; }
+
+    footer { padding: 42px 0 24px; border-top: 1px solid var(--line); background: #11100f; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 32px; align-items: start; }
+    .footer-brand-block p { margin: 12px 0 0; color: #968b7e; font-size: 11px; line-height: 1.6; letter-spacing: .04em; }
+    .footer-brand { color: var(--cream); font: 16px var(--display-font); }
+    .footer-brand span { color: var(--gold-light); }
+    .footer-links, .footer-social { display: flex; flex-direction: column; gap: 9px; }
+    .footer-links h3, .footer-social h3 { margin: 0 0 4px; color: var(--gold-light); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+    .footer-links a, .footer-social a { color: #c7bbaa; font-size: 11px; line-height: 1.5; }
+    .footer-links a:hover, .footer-social a:hover { color: var(--gold-light); }
+    .footer-copyright { grid-column: 1 / -1; margin: 18px 0 0; padding-top: 18px; border-top: 1px solid var(--line); color: #968b7e; font-size: 10px; line-height: 1.6; text-align: center; letter-spacing: .04em; }
+
+    @media (max-width: 850px) {
+      .wrap { width: min(100% - 40px, 700px); }
+      .nav { min-height: 72px; }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+        padding: 22px 24px 25px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 22px;
+        background: rgba(17,16,15,.98);
+        border-bottom: 1px solid var(--line);
+      }
+      .nav-links.is-open { display: flex; }
+      .nav-cta { margin-left: auto; min-height: 41px; padding-inline: 14px; font-size: 9px; }
+      .menu-toggle { display: block; }
+      .hero { min-height: 650px; background-position: 58% center; }
+      .hero-content { max-width: 500px; }
+      .intro-grid { gap: 42px; }
+      .visit-grid { gap: 34px; }
+      .visit-map iframe { height: 440px; }
+      .menu-table th, .menu-table td { padding-inline: 16px; }
+    }
+    @media (max-width: 760px) {
+      .menu-table-wrap { overflow: visible; border: 0; background: transparent; }
+      .menu-table { display: block; min-width: 0; }
+      .menu-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+      .menu-table tbody { display: grid; gap: 12px; }
+      .menu-table tbody tr {
+        display: grid;
+        grid-template-columns: 96px minmax(0, 1fr);
+        grid-template-areas:
+          "photo name"
+          "photo description"
+          "photo price";
+        align-items: center;
+        gap: 5px 14px;
+        padding: 14px;
+        border: 1px solid rgba(215,164,90,.32);
+        background: rgba(25,23,21,.94);
+      }
+      .menu-table .dish-image {
+        grid-area: photo;
+        width: 96px;
+        padding: 0;
+        border: 0;
+      }
+      .menu-table .dish-image img { width: 96px; height: 96px; }
+      .menu-table tbody th {
+        grid-area: name;
+        align-self: end;
+        padding: 0;
+        border: 0;
+        font-size: 17px;
+      }
+      .menu-table tbody .description {
+        grid-area: description;
+        padding: 0;
+        border: 0;
+        font-size: 11px;
+      }
+      .menu-table tbody .price {
+        grid-area: price;
+        padding: 0;
+        border: 0;
+        font-size: 12px;
+      }
+      .menu-table .price::before {
+        content: "Price: ";
+        color: var(--muted);
+        font-weight: 400;
+      }
+    }
+    @media (max-width: 580px) {
+      .wrap { width: calc(100% - 36px); }
+      .topline { font-size: 9px; padding: 9px 12px; }
+      .site-header { inset-block-start: 32px; }
+      .brand { gap: 9px; }
+      .brand img { width: 38px; height: 38px; }
+      .brand-name { font-size: 16px; }
+      .nav { gap: 10px; min-height: 68px; }
+      .nav-cta { display: none; }
+      .nav-links { top: 68px; }
+      .hero {
+        min-height: 690px;
+        align-items: flex-end;
+        padding-bottom: 100px;
+        background-position: 62% center;
+        background-image:
+          linear-gradient(0deg, rgba(14,13,12,.97) 0%, rgba(14,13,12,.86) 39%, rgba(14,13,12,.18) 100%),
+          linear-gradient(90deg, rgba(14,13,12,.36), transparent),
+          url("images/foods%20and%20drings%20images/Best%20chiken%20and%20chips%20in%20lira.jpg");
+        background-size: cover;
+        background-repeat: no-repeat;
+      }
+      .hero-content { padding-top: 0; }
+      .hero h1 { font-size: clamp(40px, 12vw, 69px); margin-top: 18px; }
+      .hero-copy { font-size: 13px; }
+      .hero-actions { flex-wrap: wrap; gap: 20px; }
+      .button { padding-inline: 17px; font-size: 9px; }
+      .hero-note { right: 18px; bottom: 24px; font-size: 15px; }
+      .intro, .menu-section, .visit { padding: 68px 0; }
+      .intro-grid, .visit-grid { grid-template-columns: 1fr; gap: 36px; }
+      .intro-photo img { height: 270px; }
+      .experience { padding: 58px 0; }
+      .experience-inner { align-items: flex-start; flex-direction: column; gap: 19px; }
+      .experience-aside { font-size: 16px; }
+      .visit-card { padding: 25px; }
+      .visit-map { margin-top: 44px; }
+      .visit-map iframe { height: clamp(260px, 85vw, 360px); }
+      .menu-table tbody tr { grid-template-columns: 82px minmax(0, 1fr); gap: 4px 11px; padding: 12px; }
+      .menu-table .dish-image, .menu-table .dish-image img { width: 82px; height: 82px; }
+      .menu-table tbody th { font-size: 16px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 28px 20px; }
+      .footer-brand-block { grid-column: 1 / -1; }
+      .promo-float { right: 12px; bottom: 70px; grid-template-columns: 72px 1fr; gap: 12px; }
+      .promo-float.collapsed { width: 98px; grid-template-columns: 72px; }
+      .promo-float img { width: 72px; height: 76px; }
+      .promo-copy strong { font-size: 17px; }
+      .booking-fields { grid-template-columns: 1fr; gap: 13px; }
+      .booking-field.full { grid-column: auto; }
+    }
+    @media (max-width: 380px) {
+      .wrap { width: calc(100% - 28px); }
+      .topline { padding-inline: 8px; font-size: 8px; letter-spacing: .07em; }
+      .nav { gap: 8px; }
+      .brand { gap: 7px; }
+      .brand img { width: 34px; height: 34px; }
+      .brand-name { font-size: 14px; }
+      .menu-toggle { width: 40px; height: 40px; }
+      .hero h1 { font-size: clamp(38px, 11vw, 44px); }
+      .menu-table tbody tr { grid-template-columns: 68px minmax(0, 1fr); gap: 4px 9px; padding: 10px; }
+      .menu-table .dish-image, .menu-table .dish-image img { width: 68px; height: 68px; }
+      .menu-table tbody th { font-size: 15px; }
+      .menu-table tbody .description { font-size: 10px; }
+      .booking-dialog { width: calc(100% - 16px); max-height: 92vh; max-height: 92dvh; }
+      .booking-form { padding: 18px; }
+      .booking-form-header h2 { font-size: 30px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+      .promo-float { animation: none; }
+    }
