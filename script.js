@@ -65,7 +65,7 @@ const menuToggle = document.querySelector(".menu-toggle");
         `Estimated bill: UGX ${formatUGX(total)}`,
         `Additional requests: ${booking.get("notes") || "None"}`
       ].join("\n");
-      window.location.assign(`https://wa.me/25678081989?text=${encodeURIComponent(message)}`);
+      window.location.assign(`https://wa.me/256780831989?text=${encodeURIComponent(message)}`);
     });
 
     const orderRows = bookingForm.querySelectorAll(".booking-order-row");
