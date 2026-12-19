@@ -123,3 +123,4 @@ const menuToggle = document.querySelector(".menu-toggle");
     }, 6000);
 
     document.querySelector("#year").textContent = new Date().getFullYear();
+
